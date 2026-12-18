@@ -64,7 +64,11 @@ class Slider extends Block {
 		// Get the specific advanced styles based on layout and heading layout.
 		$heading_style = magazine_blocks_array_get( $attributes, magazine_get_heading_style_key( $heading_layout ), '' );
 
-		$slider_style    = magazine_blocks_array_get( $attributes, 'sliderStyle', 'style1' );
+		$slider_style = magazine_blocks_array_get( $attributes, 'sliderStyle', 'style1' );
+		if ( ! in_array( $slider_style, array( 'style1', 'style2', 'style3', 'style4' ), true ) ) {
+			$slider_style = 'style1';
+		}
+
 		$slides_per_view = ( 'style3' === $slider_style || 'style4' === $slider_style ) ?
 			intval( magazine_blocks_array_get( $attributes, 'slidesPerView', '1' ) ) : 1;
 
@@ -78,11 +82,11 @@ class Slider extends Block {
 
 			// Slider settings.
 			'slider_args'                    => array(
-				'speed'         => magazine_blocks_array_get( $attributes, 'sliderSpeed', '' ),
-				'autoplay'      => magazine_blocks_array_get( $attributes, 'enableAutoPlay', 'true' ),
-				'arrows'        => magazine_blocks_array_get( $attributes, 'enableArrow', '' ),
-				'pagination'    => magazine_blocks_array_get( $attributes, 'enableDot', '' ),
-				'pauseOnHover'  => magazine_blocks_array_get( $attributes, 'enablePauseOnHover', '' ),
+				'speed'         => absint( magazine_blocks_array_get( $attributes, 'sliderSpeed', 3000 ) ),
+				'autoplay'      => rest_sanitize_boolean( magazine_blocks_array_get( $attributes, 'enableAutoPlay', true ) ),
+				'arrows'        => rest_sanitize_boolean( magazine_blocks_array_get( $attributes, 'enableArrow', false ) ),
+				'pagination'    => rest_sanitize_boolean( magazine_blocks_array_get( $attributes, 'enableDot', false ) ),
+				'pauseOnHover'  => rest_sanitize_boolean( magazine_blocks_array_get( $attributes, 'enablePauseOnHover', false ) ),
 				'slidesPerView' => $slides_per_view,
 				'sliderStyle'   => $slider_style,
 			),
@@ -294,8 +298,8 @@ class Slider extends Block {
 	 */
 	protected function render_slider( $query, $attributes ) {
 		$html = sprintf(
-			'<div class="swiper" data-swiper=%s>',
-			htmlspecialchars_decode( wp_json_encode( $attributes['slider_args'] ) )
+			'<div class="swiper" data-swiper="%s">',
+			esc_attr( wp_json_encode( $attributes['slider_args'] ) )
 		);
 
 		$html .= '<div class="swiper-wrapper">';

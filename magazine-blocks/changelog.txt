@@ -1,4 +1,7 @@
 == Changelog ==
+= 1.8.13 - 18-12-2026 =
+* Fix - Security issues.
+
 = 1.8.12 - 10-12-2026 =
 * Tweak - Updated the ThemeGrill SDK to 1.0.7.
 * Tweak - WordPress 7.2 compatibility.

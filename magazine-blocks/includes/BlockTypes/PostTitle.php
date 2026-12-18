@@ -47,7 +47,7 @@ class PostTitle extends Block {
 		// Extract attributes.
 		$client_id    = $attributes['clientId'] ?? '';
 		$hide_desktop = ! empty( $attributes['hideOnDesktop'] );
-		$markup       = $attributes['markup'] ?? 'h2';
+		$markup       = magazine_blocks_sanitize_html_tag( $attributes['markup'] ?? 'h2', 'h2' );
 
 		// Construct class list.
 		$class_names = array(
