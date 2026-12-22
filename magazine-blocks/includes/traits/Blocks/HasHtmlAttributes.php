@@ -87,7 +87,14 @@ trait HasHtmlAttributes {
 					if ( $missing ) {
 						$merged = esc_attr( trim( implode( ' ', array_merge( $existing, $missing ) ) ) );
 						$attrs  = $existing
-							? preg_replace( '/\sclass\s*=\s*"[^"]*"/', ' class="' . $merged . '"', $attrs, 1 )
+							? preg_replace_callback(
+								'/\sclass\s*=\s*"[^"]*"/',
+								function () use ( $merged ) {
+									return ' class="' . $merged . '"';
+								},
+								$attrs,
+								1
+							)
 							: $attrs . ' class="' . $merged . '"';
 					}
 				}

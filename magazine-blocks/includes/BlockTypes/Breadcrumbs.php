@@ -138,7 +138,7 @@ class Breadcrumbs extends Block {
 		} elseif ( is_archive() ) {
 			$breadcrumbs[] = sprintf( '<a href="%s" class="mzb-breadcrumb-link">%s</a>', esc_url( get_permalink() ), esc_html( get_the_archive_title() ) );
 		} elseif ( is_search() ) {
-			$breadcrumbs[] = sprintf( '<a href="%s" class="mzb-breadcrumb-link">%s</a>', esc_url( get_permalink() ), esc_html( get_search_query() ) );
+			$breadcrumbs[] = sprintf( '<a href="%s" class="mzb-breadcrumb-link">%s</a>', esc_url( get_permalink() ), str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), esc_html( get_search_query() ) ) );
 		} elseif ( is_404() ) {
 			$breadcrumbs[] = sprintf( '<a href="%s" class="mzb-breadcrumb-link">%s</a>', esc_url( get_permalink() ), esc_html( '404' ) );
 		} elseif ( is_home() ) {

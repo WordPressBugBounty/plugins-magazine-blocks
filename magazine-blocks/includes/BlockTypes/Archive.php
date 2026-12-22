@@ -43,7 +43,7 @@ class Archive extends Block {
 		if ( is_search() ) {
 			// For search results.
 			$search_query = get_search_query();
-			$html        .= sprintf( '<h2>%s "%s"</h2>', esc_html__( 'Search Results for:', 'magazine-blocks' ), esc_html( $search_query ) );
+			$html        .= sprintf( '<h2>%s "%s"</h2>', esc_html__( 'Search Results for:', 'magazine-blocks' ), str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), esc_html( $search_query ) ) );
 		} elseif ( is_tax() || is_category() || is_tag() ) { // Check if we're on a taxonomy archive page.
 			// Get the taxonomy name.
 			$taxonomy = get_taxonomy( $queried_object->taxonomy );
