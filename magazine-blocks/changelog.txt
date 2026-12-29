@@ -1,4 +1,7 @@
 == Changelog ==
+= 1.8.15 - 29-12-2026 =
+* Fix - Improved security.
+
 = 1.8.14 - 22-12-2026 =
 * Fix - Security issues.
 

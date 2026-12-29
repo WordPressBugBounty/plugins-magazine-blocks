@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit46a038cef25c37b16eb85febe9366a5e
+class ComposerStaticInit39950ee5560a31682657336bed3f0c51
 {
     public static $files = array (
         'ace6d88241f812b4accb2d847454aef6' => __DIR__ . '/..' . '/halaxa/json-machine/src/functions.php',
@@ -272,9 +272,9 @@ class ComposerStaticInit46a038cef25c37b16eb85febe9366a5e
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit46a038cef25c37b16eb85febe9366a5e::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit46a038cef25c37b16eb85febe9366a5e::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit46a038cef25c37b16eb85febe9366a5e::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit39950ee5560a31682657336bed3f0c51::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit39950ee5560a31682657336bed3f0c51::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit39950ee5560a31682657336bed3f0c51::$classMap;
 
         }, null, ClassLoader::class);
     }
